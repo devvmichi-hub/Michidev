@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MICHI STORE</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#000;
+color:white;
+overflow:hidden;
+}
+
+/* PARTICLES CANVAS */
+
+#particles{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* MAIN CARD */
+
+.container{
+
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+
+}
+
+.card{
+
+width:100%;
+max-width:420px;
+
+background:rgba(255,255,255,0.05);
+
+backdrop-filter:blur(20px);
+
+border-radius:25px;
+
+padding:30px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,0.1);
+
+box-shadow:0 0 40px rgba(0,255,255,0.2);
+
+}
+
+/* LOGO */
+
+.logo{
+
+width:120px;
+height:120px;
+border-radius:50%;
+
+border:4px solid cyan;
+
+box-shadow:0 0 25px cyan;
+
+object-fit:cover;
+
+margin-bottom:15px;
+
+}
+
+/* TITLE */
+
+h1{
+
+font-size:28px;
+letter-spacing:3px;
+
+margin-bottom:10px;
+
+}
+
+/* BIO */
+
+.bio{
+
+font-size:14px;
+
+opacity:0.85;
+
+margin-bottom:25px;
+
+line-height:1.5;
+
+}
+
+/* BUTTONS */
+
+.link{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+background:rgba(255,255,255,0.05);
+
+padding:15px;
+
+border-radius:15px;
+
+margin:10px 0;
+
+text-decoration:none;
+
+color:white;
+
+font-weight:500;
+
+border:1px solid rgba(255,255,255,0.08);
+
+transition:0.3s;
+
+}
+
+.link i{
+
+font-size:20px;
+
+width:25px;
+
+}
+
+.link:hover{
+
+transform:scale(1.05);
+
+background:cyan;
+
+color:black;
+
+box-shadow:0 0 20px cyan;
+
+}
+
+/* FOOTER */
+
+.footer{
+
+margin-top:20px;
+
+font-size:12px;
+
+opacity:0.6;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+
+<div class="card">
+
+<img src="https://files.catbox.moe/jrtcke.jpg" class="logo">
+
+<h1>MICHI STORE</h1>
+
+<p class="bio">
+Welcome To Store Michi, Sosmed Real Michi Hanya Di Bawah Selain itu Clone, hati" Terhadap Penipuan‼️
+</p>
+
+<a class="link" href="https://youtube.com/@michioffc?si=1NX7pJMyZWJHvnN6">
+<i class="fab fa-youtube"></i> YouTube MichiOffc
+</a>
+
+<a class="link" href="https://www.tiktok.com/@michidevv2?_r=1&_t=ZS-94igvXTaXiP">
+<i class="fab fa-tiktok"></i> TikTok MichiDev
+</a>
+
+<a class="link" href="https://www.instagram.com/inimichi_woy?igsh=bzM3NHo2YWI3aHpm">
+<i class="fab fa-instagram"></i> Instagram Michi
+</a>
+
+<a class="link" href="https://wa.me/6288985862018">
+<i class="fab fa-whatsapp"></i> WhatsApp Real Michi
+</a>
+
+<a class="link" href="https://whatsapp.com/channel/0029Vb8jqkf7tkj5r2Q7jT0D">
+<i class="fab fa-whatsapp"></i> Channel WhatsApp
+</a>
+
+<a class="link" href="https://t.me/micinnyw">
+<i class="fab fa-telegram"></i> Channel Telegram
+</a>
+
+<a class="link" href="https://t.me/muridscfree">
+<i class="fab fa-telegram"></i> Join Group Telegram
+</a>
+
+<a class="link" href="https://chat.whatsapp.com/DpQkfq7snXI02rF2UoncI9?mode=gi_t">
+<i class="fab fa-whatsapp"></i> Join Group WhatsApp
+</a>
+
+<div class="footer">
+© 2026 MICHI STORE
+</div>
+
+</div>
+</div>
+
+<!-- MUSIC -->
+
+<audio autoplay loop>
+
+<source src="https://files.catbox.moe/7l4v6n.mp3" type="audio/mpeg">
+
+</audio>
+
+<!-- PARTICLE SCRIPT -->
+
+<script>
+
+const canvas = document.getElementById("particles");
+
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<120;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+
+y:Math.random()*canvas.height,
+
+r:Math.random()*2,
+
+dx:(Math.random()-0.5),
+
+dy:(Math.random()-0.5)
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="cyan";
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fill();
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
